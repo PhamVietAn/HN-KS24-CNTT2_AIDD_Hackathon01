@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-17T01:22:11.934Z",
+  "url": "http://localhost:5173",
+  "browser": "ChatGPT in-app browser",
+  "consoleErrorsAndWarnings": [],
+  "mobileLayout": {
+    "width": 416,
+    "pageWidth": 416
+  },
+  "desktopLayout": {
+    "width": 1265,
+    "pageWidth": 1265
+  },
+  "verificationDatabaseFlows": [
+    {
+      "action": "Name filter: ' milo '",
+      "observed": "One result: Milo #1"
+    },
+    {
+      "action": "Create UI Mochi #13: SMALL, 2026-12-22, 3 nights",
+      "observed": "600000 VND, BOOKED"
+    },
+    {
+      "action": "Reschedule #13 to 2026-12-29",
+      "observed": "90000 VND fee, one history entry, persists after reload"
+    },
+    {
+      "action": "Complete #13 with PAW10",
+      "observed": "60000 discount, 630000 finalAmount, COMPLETED; actions hidden"
+    },
+    {
+      "action": "Report 2026-12-29 after UI completion",
+      "observed": "2 completed; base1200000; fees180000; discount120000; net1260000"
+    },
+    {
+      "action": "Create UI Cancel #14 and cancel",
+      "observed": "CANCELLED row retained after reload"
+    },
+    {
+      "action": "Filter CANCELLED",
+      "observed": "Kiki #4, API Mochi #11, UI Cancel #14"
+    }
+  ],
+  "finalApplicationDatabase": "pawcare_db (9 original seeds untouched)",
+  "finalReport": "2026-12-26: SMALL4/4, LARGE0/4, revenue0",
+  "screenshots": [
+    "desktop-ui.jpg",
+    "mobile-ui.jpg",
+    "history-ui.jpg",
+    "report-ui.jpg"
+  ],
+  "viewportResetRequested": true
+}

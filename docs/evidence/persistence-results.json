@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-17T01:19:36.4717156Z",
+  "restarted": true,
+  "stayCount": 14,
+  "miloHistory": [
+    {
+      "id": 1,
+      "stayId": 1,
+      "oldDate": "2026-12-25",
+      "newDate": "2026-12-29",
+      "daysBefore": 5,
+      "fee": 0,
+      "performedOn": "2026-12-20"
+    },
+    {
+      "id": 2,
+      "stayId": 1,
+      "oldDate": "2026-12-29",
+      "newDate": "2026-12-30",
+      "daysBefore": 9,
+      "fee": 0,
+      "performedOn": "2026-12-20"
+    }
+  ],
+  "uiMochi": {
+    "id": 13,
+    "petName": "UI Mochi",
+    "ownerName": "UI Owner",
+    "kennelType": "SMALL",
+    "checkInDate": "2026-12-29",
+    "nights": 3,
+    "totalPrice": 600000,
+    "status": "COMPLETED",
+    "rescheduleCount": 1,
+    "totalFee": 90000,
+    "discount": 60000,
+    "finalAmount": 630000
+  },
+  "uiHistory": [
+    {
+      "id": 5,
+      "stayId": 13,
+      "oldDate": "2026-12-22",
+      "newDate": "2026-12-29",
+      "daysBefore": 2,
+      "fee": 90000,
+      "performedOn": "2026-12-20"
+    }
+  ],
+  "uiCancelled": {
+    "id": 14,
+    "petName": "UI Cancel",
+    "ownerName": "UI Owner",
+    "kennelType": "SMALL",
+    "checkInDate": "2026-12-24",
+    "nights": 2,
+    "totalPrice": 400000,
+    "status": "CANCELLED",
+    "rescheduleCount": 0,
+    "totalFee": 0,
+    "discount": 0,
+    "finalAmount": null
+  },
+  "december29Report": {
+    "date": "2026-12-29",
+    "capacity": {
+      "SMALL": {
+        "used": 0,
+        "available": 4,
+        "total": 4
+      },
+      "LARGE": {
+        "used": 0,
+        "available": 4,
+        "total": 4
+      }
+    },
+    "completedCount": 2,
+    "baseRevenue": 1200000,
+    "totalFees": 180000,
+    "totalDiscount": 120000,
+    "netRevenue": 1260000
+  }
+}

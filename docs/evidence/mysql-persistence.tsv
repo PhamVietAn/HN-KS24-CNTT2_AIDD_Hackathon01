@@ -1,0 +1,12 @@
+mysql_version
+8.0.46
+id	check_in_date	status	reschedule_count	total_fee	discount	final_amount
+1	2026-12-30	BOOKED	2	0	0	NULL
+2	2026-12-29	COMPLETED	1	90000	60000	630000
+3	2026-12-26	BOOKED	1	150000	0	NULL
+13	2026-12-29	COMPLETED	1	90000	60000	630000
+14	2026-12-24	CANCELLED	0	0	0	NULL
+history_rows
+5
+untouched_app_seeds
+9

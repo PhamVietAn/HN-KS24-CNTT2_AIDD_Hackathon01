@@ -30,7 +30,7 @@ public class StayService {
     public List<StayView> list(String rawPetName, String rawStatus) {
         String name = rawPetName == null ? "" : rawPetName.strip();
         StayStatus status = null;
-        if (rawStatus != null && !rawStatus.isBlank()) {
+        if (rawStatus != null && !rawStatus.isEmpty()) {
             try { status = StayStatus.valueOf(rawStatus); }
             catch (IllegalArgumentException exception) { throw new ApiException(BAD_REQUEST, "Invalid status"); }
         }

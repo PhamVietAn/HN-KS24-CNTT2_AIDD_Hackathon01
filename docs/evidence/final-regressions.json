@@ -1,0 +1,207 @@
+{
+  "checkedAt": "2026-12-17T01:20:54.6581292Z",
+  "database": "pawcare_db, MySQL80 localhost3306",
+  "passed": true,
+  "cases": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "ok": true,
+        "today": "2026-12-20"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/stays",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": [
+        {
+          "id": 1,
+          "petName": "Milo",
+          "ownerName": "Nguyen Minh Anh",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-25",
+          "nights": 2,
+          "totalPrice": 400000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 2,
+          "petName": "Bong",
+          "ownerName": "Tran Quoc Bao",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-22",
+          "nights": 3,
+          "totalPrice": 600000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 3,
+          "petName": "Lucky",
+          "ownerName": "Le Thu Ha",
+          "kennelType": "LARGE",
+          "checkInDate": "2026-12-20",
+          "nights": 2,
+          "totalPrice": 500000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 4,
+          "petName": "Kiki",
+          "ownerName": "Pham Gia Huy",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-28",
+          "nights": 1,
+          "totalPrice": 200000,
+          "status": "CANCELLED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 5,
+          "petName": "Max",
+          "ownerName": "Do Hai Nam",
+          "kennelType": "LARGE",
+          "checkInDate": "2026-12-15",
+          "nights": 2,
+          "totalPrice": 500000,
+          "status": "COMPLETED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": 500000
+        },
+        {
+          "id": 6,
+          "petName": "Su",
+          "ownerName": "Vo Lan Chi",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-26",
+          "nights": 1,
+          "totalPrice": 200000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 7,
+          "petName": "Bi",
+          "ownerName": "Hoang Duc Anh",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-26",
+          "nights": 1,
+          "totalPrice": 200000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 8,
+          "petName": "Na",
+          "ownerName": "Bui Thanh Mai",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-26",
+          "nights": 1,
+          "totalPrice": 200000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        },
+        {
+          "id": 9,
+          "petName": "Xoai",
+          "ownerName": "Dang Quang Vinh",
+          "kennelType": "SMALL",
+          "checkInDate": "2026-12-26",
+          "nights": 1,
+          "totalPrice": 200000,
+          "status": "BOOKED",
+          "rescheduleCount": 0,
+          "totalFee": 0,
+          "discount": 0,
+          "finalAmount": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/stays?petName=%20mILo%20",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "response": {
+        "id": 1,
+        "petName": "Milo",
+        "ownerName": "Nguyen Minh Anh",
+        "kennelType": "SMALL",
+        "checkInDate": "2026-12-25",
+        "nights": 2,
+        "totalPrice": 400000,
+        "status": "BOOKED",
+        "rescheduleCount": 0,
+        "totalFee": 0,
+        "discount": 0,
+        "finalAmount": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/stays?status=%20%20",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "response": {
+        "error": "Invalid status"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/not-a-route",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "response": {
+        "error": "Not Found"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/stays/1/cancel",
+      "expectedStatus": 405,
+      "actualStatus": 405,
+      "response": {
+        "error": "Method Not Allowed"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/stays",
+      "expectedStatus": 415,
+      "actualStatus": 415,
+      "response": {
+        "error": "Unsupported Media Type"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+
+> pawcare-frontend@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.36 kB
+dist/assets/index-nEfvDPb1.css   15.59 kB │ gzip:  4.12 kB
+dist/assets/index-D5UXl0OF.js   163.92 kB │ gzip: 52.46 kB
+✓ built in 436ms

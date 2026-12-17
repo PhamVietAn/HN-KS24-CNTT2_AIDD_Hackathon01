@@ -269,4 +269,19 @@ class StayApiTest {
             mvc.perform(get("/api/reports/daily").param("date", date)).andExpect(status().isBadRequest());
         }
     }
+
+    @Test void rejectsWhitespaceOnlyStatusRatherThanTreatingItAsOmitted() throws Exception {
+        mvc.perform(get("/api/stays").param("status", "   ")).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error", not(emptyOrNullString())));
+        mvc.perform(get("/api/stays").param("status", "")).andExpect(status().isOk());
+    }
+
+    @Test void preservesRoutingAndProtocolErrorsAsJsonClientErrors() throws Exception {
+        mvc.perform(get("/api/not-a-route")).andExpect(status().isNotFound())
+            .andExpect(jsonPath("$.error", not(emptyOrNullString())));
+        mvc.perform(get("/api/stays/1/cancel")).andExpect(status().isMethodNotAllowed())
+            .andExpect(jsonPath("$.error", not(emptyOrNullString())));
+        mvc.perform(post("/api/stays").contentType(MediaType.TEXT_PLAIN).content("invalid"))
+            .andExpect(status().isUnsupportedMediaType()).andExpect(jsonPath("$.error", not(emptyOrNullString())));
+    }
 }

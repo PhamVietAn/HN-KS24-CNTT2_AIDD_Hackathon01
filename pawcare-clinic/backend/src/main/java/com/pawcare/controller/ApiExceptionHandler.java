@@ -8,6 +8,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
@@ -33,6 +34,10 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> unexpected(Exception exception) {
+        if (exception instanceof ErrorResponse error) {
+            return ResponseEntity.status(error.getStatusCode()).headers(error.getHeaders())
+                .body(Map.of("error", error.getBody().getTitle() == null ? "Request rejected" : error.getBody().getTitle()));
+        }
         LOG.error("Unexpected request failure", exception);
         return ResponseEntity.internalServerError().body(Map.of("error", "An unexpected server error occurred"));
     }

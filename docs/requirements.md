@@ -11,7 +11,7 @@ An in-memory backend would not meet persistence requirements; replacing the stac
 ## Rules and edge cases
 
 - TODAY is PAWCARE_TODAY with default 2026-12-20, independently of wall-clock date.
-- GET stays: ascending ID; petName trimmed, case-insensitive literal substring; optional status is exactly BOOKED/CANCELLED/COMPLETED. Invalid status -> 400.
+- GET stays: ascending ID; petName trimmed, case-insensitive literal substring; optional status is exactly BOOKED/CANCELLED/COMPLETED. Missing/empty means no status filter; whitespace-only or any other invalid value -> 400.
 - Create: trimmed nonblank names up to SQL limit 100; exact SMALL/LARGE; strict calendar date on/after TODAY; integer nights 1..30. SMALL 200000/night, LARGE 250000/night. Ignore client attempts to supply calculated fields. Return 201 BOOKED.
 - Capacity: at most 4 BOOKED stays per check-in date and type, including simultaneous requests. The interpretation follows sample-agent.diff's date counting and the report's check-in-date grouping: nights affect price, not multi-night occupancy.
 - Cancel: BOOKED -> CANCELLED, retaining the row; missing ID -> 404, other statuses -> 409.

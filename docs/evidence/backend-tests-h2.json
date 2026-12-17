@@ -1,0 +1,131 @@
+{
+  "database": "H2 MySQL mode",
+  "command": "gradlew.bat test bootJar --console=plain",
+  "tests": 24,
+  "failures": 0,
+  "errors": 0,
+  "durationSeconds": "1.205",
+  "recordedAt": "2026-12-17T01:20:19.7866630Z",
+  "cases": [
+    {
+      "name": "listsNineSeedsInAscendingOrder()",
+      "seconds": "0.614",
+      "passed": true
+    },
+    {
+      "name": "rescheduleCapacityIsPerTypeAndFailureIsAtomic()",
+      "seconds": "0.134",
+      "passed": true
+    },
+    {
+      "name": "rejectsPastOldDateAndWrongStatusOrMissingStay()",
+      "seconds": "0.024",
+      "passed": true
+    },
+    {
+      "name": "capsLoyaltyDiscountAtOneHundredThousand()",
+      "seconds": "0.029",
+      "passed": true
+    },
+    {
+      "name": "preservesRoutingAndProtocolErrorsAsJsonClientErrors()",
+      "seconds": "0.02",
+      "passed": true
+    },
+    {
+      "name": "rejectsMissingMalformedAndImpossibleReportDate()",
+      "seconds": "0.019",
+      "passed": true
+    },
+    {
+      "name": "reschedulesForFreeAndPersistsOrderedHistoryWithTwoChangeLimit()",
+      "seconds": "0.028",
+      "passed": true
+    },
+    {
+      "name": "chargesNoticeBasedOnTodayAndOldDate()",
+      "seconds": "0.021",
+      "passed": true
+    },
+    {
+      "name": "accumulatesFeesWithoutChangingBasePrice()",
+      "seconds": "0.02",
+      "passed": true
+    },
+    {
+      "name": "enforcesCapacitySeparatelyForEachType()",
+      "seconds": "0.012",
+      "passed": true
+    },
+    {
+      "name": "reportsSeparateCapacityAndRevenueAfterCompletion()",
+      "seconds": "0.028",
+      "passed": true
+    },
+    {
+      "name": "concurrentReschedulesCannotExceedTwoChanges()",
+      "seconds": "0.021",
+      "passed": true
+    },
+    {
+      "name": "rejectsCompletionForMissingAndTerminalStays()",
+      "seconds": "0.015",
+      "passed": true
+    },
+    {
+      "name": "filtersTrimmedCaseInsensitiveSubstringAndStatus()",
+      "seconds": "0.016",
+      "passed": true
+    },
+    {
+      "name": "completesWithoutCodeAndRejectsInvalidCodesAtomically()",
+      "seconds": "0.019",
+      "passed": true
+    },
+    {
+      "name": "reportsExistingCompletedSeedAndEmptyDay()",
+      "seconds": "0.012",
+      "passed": true
+    },
+    {
+      "name": "cancelsWithoutDeletingAndRejectsTerminalStates()",
+      "seconds": "0.018",
+      "passed": true
+    },
+    {
+      "name": "rejectsBadNewDatesWithoutChangingStayOrHistory()",
+      "seconds": "0.022",
+      "passed": true
+    },
+    {
+      "name": "createsTrimmedBookingWithServerCalculatedPrice()",
+      "seconds": "0.02",
+      "passed": true
+    },
+    {
+      "name": "completesWithDiscountAndRescheduleFeesPersisted()",
+      "seconds": "0.026",
+      "passed": true
+    },
+    {
+      "name": "rejectsInvalidNamesTypeAndNonIntegerNights()",
+      "seconds": "0.02",
+      "passed": true
+    },
+    {
+      "name": "concurrentCreatesCannotOverbookAnInitiallyEmptyDate()",
+      "seconds": "0.024",
+      "passed": true
+    },
+    {
+      "name": "rejectsWhitespaceOnlyStatusRatherThanTreatingItAsOmitted()",
+      "seconds": "0.009",
+      "passed": true
+    },
+    {
+      "name": "rejectsImpossiblePastAndMalformedDates()",
+      "seconds": "0.013",
+      "passed": true
+    }
+  ]
+}
