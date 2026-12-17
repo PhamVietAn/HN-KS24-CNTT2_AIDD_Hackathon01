@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+**/build/
+**/.gradle/
+**/node_modules/
+**/dist/
+.local/
+.superpowers/
+.idea/
+*.iml
+*.log
+playwright-report/
+test-results/
