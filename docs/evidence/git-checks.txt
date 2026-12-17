@@ -1,0 +1,8 @@
+Progress commits before final evidence capture:
+d9f8385 docs: normalize completed implementation checklist
+2b14d71 feat: connect React workflows and verify PawCare on MySQL and browser
+4537cee feat: implement loyalty checkout and daily capacity revenue reports
+d994ff5 feat: add transactional rescheduling, fee tiers and persistent history
+e1553da feat: implement validated stays, capacity and cancellation with schema
+93819a8 docs: define PawCare requirements, agent rules and verification plan
+f77b935 chore: preserve original PawCare hackathon starter
