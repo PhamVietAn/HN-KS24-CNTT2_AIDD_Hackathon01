@@ -85,6 +85,22 @@ public class StayService {
         return new RescheduleResponse(StayView.from(stay), fee, historyEntries(id));
     }
 
+    public StayView complete(long id, StayRequests.Complete request) {
+        lockWrites();
+        Stay stay = find(id);
+        requireBooked(stay);
+        String code = request == null || request.loyaltyCode() == null ? "" : request.loyaltyCode().strip();
+        int discount = 0;
+        if (!code.isEmpty()) {
+            if (!code.equals("PAW10") || stay.getNights() < 2) {
+                throw new ApiException(BAD_REQUEST, "PAW10 is valid only for stays of at least 2 nights");
+            }
+            discount = Math.min((int) ((stay.getTotalPrice() * 10L + 50) / 100), 100000);
+        }
+        stay.complete(discount);
+        return StayView.from(stay);
+    }
+
     @Transactional(readOnly = true)
     public List<HistoryView> history(long id) {
         find(id);

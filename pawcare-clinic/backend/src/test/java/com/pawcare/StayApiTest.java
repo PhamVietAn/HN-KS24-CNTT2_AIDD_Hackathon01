@@ -199,4 +199,74 @@ class StayApiTest {
             assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM reschedule_logs WHERE stay_id=1", Integer.class));
         } finally { pool.shutdownNow(); }
     }
+
+    @Test void completesWithDiscountAndRescheduleFeesPersisted() throws Exception {
+        postJson("/api/stays/2/reschedule", Map.of("newDate", "2026-12-29")).andExpect(status().isOk());
+        postJson("/api/stays/2/complete", Map.of("loyaltyCode", "PAW10"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("COMPLETED"))
+            .andExpect(jsonPath("$.discount").value(60000)).andExpect(jsonPath("$.totalFee").value(90000))
+            .andExpect(jsonPath("$.finalAmount").value(630000));
+        assertEquals(630000, jdbc.queryForObject("SELECT final_amount FROM stays WHERE id=2", Integer.class));
+        mvc.perform(post("/api/stays/2/cancel")).andExpect(status().isConflict());
+        postJson("/api/stays/2/reschedule", Map.of("newDate", "2026-12-30")).andExpect(status().isConflict());
+        postJson("/api/stays/2/complete", Map.of()).andExpect(status().isConflict());
+    }
+
+    @Test void capsLoyaltyDiscountAtOneHundredThousand() throws Exception {
+        String created = postJson("/api/stays", booking("LARGE", "2026-12-29", 30))
+            .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        long id = json.readTree(created).get("id").asLong();
+        postJson("/api/stays/" + id + "/complete", Map.of("loyaltyCode", "PAW10"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.discount").value(100000))
+            .andExpect(jsonPath("$.finalAmount").value(7400000));
+    }
+
+    @Test void completesWithoutCodeAndRejectsInvalidCodesAtomically() throws Exception {
+        postJson("/api/stays/1/complete", Map.of("loyaltyCode", "INVALID")).andExpect(status().isBadRequest());
+        postJson("/api/stays/6/complete", Map.of("loyaltyCode", "PAW10")).andExpect(status().isBadRequest());
+        assertEquals("BOOKED", jdbc.queryForObject("SELECT status FROM stays WHERE id=6", String.class));
+        assertNull(jdbc.queryForObject("SELECT final_amount FROM stays WHERE id=6", Integer.class));
+        mvc.perform(post("/api/stays/1/complete")).andExpect(status().isOk())
+            .andExpect(jsonPath("$.discount").value(0)).andExpect(jsonPath("$.finalAmount").value(400000));
+        postJson("/api/stays/6/complete", Map.of("loyaltyCode", "  ")).andExpect(status().isOk())
+            .andExpect(jsonPath("$.finalAmount").value(200000));
+    }
+
+    @Test void rejectsCompletionForMissingAndTerminalStays() throws Exception {
+        for (int id : new int[]{4, 5}) postJson("/api/stays/" + id + "/complete", Map.of())
+            .andExpect(status().isConflict());
+        postJson("/api/stays/999/complete", Map.of()).andExpect(status().isNotFound());
+    }
+
+    @Test void reportsSeparateCapacityAndRevenueAfterCompletion() throws Exception {
+        mvc.perform(get("/api/reports/daily").param("date", "2026-12-26"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.capacity.SMALL.used").value(4))
+            .andExpect(jsonPath("$.capacity.SMALL.available").value(0))
+            .andExpect(jsonPath("$.capacity.LARGE.used").value(0))
+            .andExpect(jsonPath("$.capacity.LARGE.available").value(4));
+        postJson("/api/stays/2/reschedule", Map.of("newDate", "2026-12-29")).andExpect(status().isOk());
+        postJson("/api/stays/2/complete", Map.of("loyaltyCode", "PAW10")).andExpect(status().isOk());
+        mvc.perform(get("/api/reports/daily").param("date", "2026-12-29"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.completedCount").value(1))
+            .andExpect(jsonPath("$.baseRevenue").value(600000)).andExpect(jsonPath("$.totalFees").value(90000))
+            .andExpect(jsonPath("$.totalDiscount").value(60000)).andExpect(jsonPath("$.netRevenue").value(630000))
+            .andExpect(jsonPath("$.capacity.SMALL.used").value(0));
+    }
+
+    @Test void reportsExistingCompletedSeedAndEmptyDay() throws Exception {
+        mvc.perform(get("/api/reports/daily").param("date", "2026-12-15"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.completedCount").value(1))
+            .andExpect(jsonPath("$.netRevenue").value(500000));
+        mvc.perform(get("/api/reports/daily").param("date", "2027-02-01"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.completedCount").value(0))
+            .andExpect(jsonPath("$.netRevenue").value(0));
+    }
+
+    @Test void rejectsMissingMalformedAndImpossibleReportDate() throws Exception {
+        mvc.perform(get("/api/reports/daily")).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error", not(emptyOrNullString())));
+        for (String date : new String[]{"", "2026-02-31", "2026-2-20", "invalid"}) {
+            mvc.perform(get("/api/reports/daily").param("date", date)).andExpect(status().isBadRequest());
+        }
+    }
 }

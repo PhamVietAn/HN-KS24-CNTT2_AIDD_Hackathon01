@@ -32,4 +32,9 @@ public class StayController {
 
     @GetMapping("/{id}/history")
     public List<HistoryView> history(@PathVariable long id) { return service.history(id); }
+
+    @PostMapping("/{id}/complete")
+    public StayView complete(@PathVariable long id, @RequestBody(required = false) StayRequests.Complete request) {
+        return service.complete(id, request);
+    }
 }

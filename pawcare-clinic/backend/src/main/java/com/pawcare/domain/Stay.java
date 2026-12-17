@@ -49,6 +49,11 @@ public class Stay {
         rescheduleCount++;
         totalFee += fee;
     }
+    public void complete(int discount) {
+        this.discount = discount;
+        this.finalAmount = totalPrice + totalFee - discount;
+        this.status = StayStatus.COMPLETED;
+    }
     public Long getId() { return id; }
     public String getPetName() { return petName; }
     public String getOwnerName() { return ownerName; }
