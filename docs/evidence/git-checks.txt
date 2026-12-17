@@ -1,4 +1,7 @@
-Progress commits before final evidence capture:
+Captured after implementation and submission commit, before final Git evidence commit: 2026-12-17T01:26:44.9212841Z
+
+COMMAND: git log --oneline
+a7dec4a docs: record real hackathon scenarios, persistence proof and agent critique
 d9f8385 docs: normalize completed implementation checklist
 2b14d71 feat: connect React workflows and verify PawCare on MySQL and browser
 4537cee feat: implement loyalty checkout and daily capacity revenue reports
@@ -6,3 +9,87 @@ d994ff5 feat: add transactional rescheduling, fee tiers and persistent history
 e1553da feat: implement validated stays, capacity and cancellation with schema
 93819a8 docs: define PawCare requirements, agent rules and verification plan
 f77b935 chore: preserve original PawCare hackathon starter
+
+COMMAND: git diff --stat f77b935..HEAD
+ .gitattributes                                     |    4 +
+ .gitignore                                         |   14 +
+ AGENTS.md                                          |   14 +
+ README.md                                          |   61 +
+ docs/evidence/api-results.json                     | 1334 ++++++++++++++++++++
+ docs/evidence/backend-mysql-build.txt              |   20 +
+ docs/evidence/backend-tests-h2.json                |  131 ++
+ docs/evidence/backend-tests-mysql.json             |  131 ++
+ docs/evidence/desktop-ui.jpg                       |  Bin 0 -> 54142 bytes
+ docs/evidence/final-regressions.json               |  207 +++
+ docs/evidence/frontend-audit.json                  |   22 +
+ docs/evidence/frontend-build.txt                   |   13 +
+ docs/evidence/git-checks.txt                       |    8 +
+ docs/evidence/history-ui.jpg                       |  Bin 0 -> 19201 bytes
+ docs/evidence/mobile-ui.jpg                        |  Bin 0 -> 28059 bytes
+ docs/evidence/mysql-persistence.tsv                |   12 +
+ docs/evidence/persistence-results.json             |   84 ++
+ docs/evidence/report-ui.jpg                        |  Bin 0 -> 45203 bytes
+ docs/evidence/ui-results.json                      |   53 +
+ docs/requirements.md                               |   42 +
+ docs/review.md                                     |   12 +
+ docs/superpowers/plans/2026-12-17-pawcare.md       |   73 ++
+ pawcare-clinic/backend/build.gradle                |    1 +
+ .../backend/gradle/wrapper/gradle-wrapper.jar      |  Bin 0 -> 43583 bytes
+ .../gradle/wrapper/gradle-wrapper.properties       |    7 +
+ pawcare-clinic/backend/gradlew                     |  252 ++++
+ pawcare-clinic/backend/gradlew.bat                 |   94 ++
+ .../pawcare/controller/ApiExceptionHandler.java    |   44 +
+ .../com/pawcare/controller/ReportController.java   |   15 +
+ .../com/pawcare/controller/StayController.java     |   40 +
+ .../main/java/com/pawcare/domain/BookingLock.java  |   13 +
+ .../main/java/com/pawcare/domain/KennelType.java   |    9 +
+ .../java/com/pawcare/domain/RescheduleLog.java     |   40 +
+ .../src/main/java/com/pawcare/domain/Stay.java     |   69 +
+ .../main/java/com/pawcare/domain/StayStatus.java   |    3 +
+ .../src/main/java/com/pawcare/dto/DailyReport.java |   10 +
+ .../src/main/java/com/pawcare/dto/HistoryView.java |   12 +
+ .../java/com/pawcare/dto/RescheduleResponse.java   |    5 +
+ .../main/java/com/pawcare/dto/StayRequests.java    |    8 +
+ .../src/main/java/com/pawcare/dto/StayView.java    |   14 +
+ .../pawcare/repository/BookingLockRepository.java  |   11 +
+ .../repository/RescheduleLogRepository.java        |    9 +
+ .../com/pawcare/repository/StayRepository.java     |   15 +
+ .../java/com/pawcare/service/ApiException.java     |    9 +
+ .../java/com/pawcare/service/ReportService.java    |   35 +
+ .../main/java/com/pawcare/service/StayService.java |  142 +++
+ .../main/java/com/pawcare/service/SystemDate.java  |   33 +
+ .../src/main/resources/application.properties      |    5 +-
+ .../src/test/java/com/pawcare/StayApiTest.java     |  287 +++++
+ .../src/test/resources/application.properties      |    9 +
+ .../backend/src/test/resources/schema-test.sql     |   39 +
+ pawcare-clinic/database/init.sql                   |   27 +-
+ .../database/migrations/001_expand_stays.sql       |   23 +
+ pawcare-clinic/frontend/index.html                 |    4 +-
+ pawcare-clinic/frontend/package-lock.json          |  375 ++++--
+ pawcare-clinic/frontend/package.json               |    2 +-
+ pawcare-clinic/frontend/public/paw.svg             |    1 +
+ pawcare-clinic/frontend/src/App.jsx                |  229 ++--
+ pawcare-clinic/frontend/src/api.js                 |   22 +
+ .../frontend/src/components/BookingForm.jsx        |   29 +
+ .../frontend/src/components/DailyReport.jsx        |   15 +
+ .../frontend/src/components/StayDialog.jsx         |   50 +
+ .../frontend/src/components/StayTable.jsx          |   19 +
+ pawcare-clinic/frontend/src/format.js              |   10 +
+ pawcare-clinic/frontend/src/styles.css             |  251 +++-
+ scripts/verify-api.ps1                             |  155 +++
+ submission.md                                      |  185 ++-
+ 67 files changed, 4500 insertions(+), 362 deletions(-)
+
+COMMAND: git status
+On branch feature/hackathon
+nothing to commit, working tree clean
+
+COMMAND: git diff --check
+
+COMMAND: git hash-object sample-agent.diff
+a2b336bef8278e5c7026c1377fc4f393991678ed
+
+COMMAND: git rev-parse f77b935:sample-agent.diff
+a2b336bef8278e5c7026c1377fc4f393991678ed
+
+Tracked secret/build paths: none. .env absent from all commits. sample-agent.diff matches original blob.
