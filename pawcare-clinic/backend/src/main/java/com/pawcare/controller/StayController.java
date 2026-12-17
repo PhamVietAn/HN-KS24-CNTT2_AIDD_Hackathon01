@@ -24,4 +24,12 @@ public class StayController {
 
     @PostMapping("/{id}/cancel")
     public StayView cancel(@PathVariable long id) { return service.cancel(id); }
+
+    @PostMapping("/{id}/reschedule")
+    public RescheduleResponse reschedule(@PathVariable long id, @RequestBody StayRequests.Reschedule request) {
+        return service.reschedule(id, request);
+    }
+
+    @GetMapping("/{id}/history")
+    public List<HistoryView> history(@PathVariable long id) { return service.history(id); }
 }

@@ -4,6 +4,7 @@ import com.pawcare.domain.*;
 import com.pawcare.dto.*;
 import com.pawcare.repository.*;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,11 +17,13 @@ public class StayService {
     private final StayRepository stays;
     private final BookingLockRepository bookingLock;
     private final SystemDate clock;
+    private final RescheduleLogRepository logs;
 
-    public StayService(StayRepository stays, BookingLockRepository bookingLock, SystemDate clock) {
+    public StayService(StayRepository stays, BookingLockRepository bookingLock, SystemDate clock, RescheduleLogRepository logs) {
         this.stays = stays;
         this.bookingLock = bookingLock;
         this.clock = clock;
+        this.logs = logs;
     }
 
     @Transactional(readOnly = true)
@@ -61,6 +64,35 @@ public class StayService {
         requireBooked(stay);
         stay.cancel();
         return StayView.from(stay);
+    }
+
+    public RescheduleResponse reschedule(long id, StayRequests.Reschedule request) {
+        lockWrites();
+        Stay stay = find(id);
+        requireBooked(stay);
+        LocalDate newDate = clock.parse(request.newDate(), "newDate");
+        requireNotPast(newDate);
+        LocalDate oldDate = stay.getCheckInDate();
+        if (newDate.equals(oldDate)) throw new ApiException(BAD_REQUEST, "New date must differ from the current check-in date");
+        if (stay.getRescheduleCount() >= 2) throw new ApiException(CONFLICT, "A stay can be rescheduled at most twice");
+        long daysBefore = ChronoUnit.DAYS.between(clock.today(), oldDate);
+        if (daysBefore < 0) throw new ApiException(CONFLICT, "Cannot reschedule after the current check-in date");
+        requireCapacity(newDate, stay.getKennelType());
+        int percent = daysBefore >= 3 ? 0 : daysBefore == 0 ? 30 : 15;
+        int fee = (int) ((stay.getTotalPrice() * (long) percent + 50) / 100);
+        stay.reschedule(newDate, fee);
+        logs.save(new RescheduleLog(id, oldDate, newDate, daysBefore, fee, clock.today()));
+        return new RescheduleResponse(StayView.from(stay), fee, historyEntries(id));
+    }
+
+    @Transactional(readOnly = true)
+    public List<HistoryView> history(long id) {
+        find(id);
+        return historyEntries(id);
+    }
+
+    private List<HistoryView> historyEntries(long id) {
+        return logs.findByStayIdOrderByIdAsc(id).stream().map(HistoryView::from).toList();
     }
 
     private void lockWrites() {

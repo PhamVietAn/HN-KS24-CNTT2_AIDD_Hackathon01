@@ -3,6 +3,10 @@ package com.pawcare;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -97,5 +101,102 @@ class StayApiTest {
             mvc.perform(post("/api/stays/" + id + "/cancel")).andExpect(status().isConflict());
         }
         mvc.perform(post("/api/stays/999/cancel")).andExpect(status().isNotFound());
+    }
+
+    @Test void reschedulesForFreeAndPersistsOrderedHistoryWithTwoChangeLimit() throws Exception {
+        postJson("/api/stays/1/reschedule", Map.of("newDate", "2026-12-29"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.fee").value(0))
+            .andExpect(jsonPath("$.stay.rescheduleCount").value(1))
+            .andExpect(jsonPath("$.history[0].oldDate").value("2026-12-25"))
+            .andExpect(jsonPath("$.history[0].daysBefore").value(5))
+            .andExpect(jsonPath("$.history[0].performedOn").value("2026-12-20"));
+        postJson("/api/stays/1/reschedule", Map.of("newDate", "2026-12-30"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.history", hasSize(2)));
+        postJson("/api/stays/1/reschedule", Map.of("newDate", "2026-12-31"))
+            .andExpect(status().isConflict());
+        mvc.perform(get("/api/stays/1/history")).andExpect(status().isOk())
+            .andExpect(jsonPath("$", hasSize(2))).andExpect(jsonPath("$[1].newDate").value("2026-12-30"));
+        assertEquals(2, jdbc.queryForObject("SELECT reschedule_count FROM stays WHERE id=1", Integer.class));
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM reschedule_logs WHERE stay_id=1", Integer.class));
+    }
+
+    @Test void chargesNoticeBasedOnTodayAndOldDate() throws Exception {
+        postJson("/api/stays/2/reschedule", Map.of("newDate", "2026-12-29"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.fee").value(90000))
+            .andExpect(jsonPath("$.stay.totalFee").value(90000));
+        postJson("/api/stays/3/reschedule", Map.of("newDate", "2026-12-29"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.fee").value(150000))
+            .andExpect(jsonPath("$.history[0].daysBefore").value(0));
+    }
+
+    @Test void accumulatesFeesWithoutChangingBasePrice() throws Exception {
+        postJson("/api/stays/2/reschedule", Map.of("newDate", "2026-12-21"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.fee").value(90000));
+        postJson("/api/stays/2/reschedule", Map.of("newDate", "2026-12-20"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.fee").value(90000))
+            .andExpect(jsonPath("$.stay.totalFee").value(180000))
+            .andExpect(jsonPath("$.stay.totalPrice").value(600000));
+    }
+
+    @Test void rejectsBadNewDatesWithoutChangingStayOrHistory() throws Exception {
+        for (String date : new String[]{"2026-02-31", "2026-12-19", "2026-12-25", "2026-2-25", ""}) {
+            postJson("/api/stays/1/reschedule", Map.of("newDate", date))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.error", not(emptyOrNullString())));
+        }
+        postJson("/api/stays/1/reschedule", Map.of()).andExpect(status().isBadRequest());
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM reschedule_logs", Integer.class));
+        assertEquals(0, jdbc.queryForObject("SELECT reschedule_count FROM stays WHERE id=1", Integer.class));
+        assertEquals("2026-12-25", jdbc.queryForObject("SELECT check_in_date FROM stays WHERE id=1", String.class));
+    }
+
+    @Test void rejectsPastOldDateAndWrongStatusOrMissingStay() throws Exception {
+        jdbc.update("UPDATE stays SET check_in_date='2026-12-19' WHERE id=1");
+        for (int id : new int[]{1, 4, 5}) {
+            postJson("/api/stays/" + id + "/reschedule", Map.of("newDate", "2026-12-29"))
+                .andExpect(status().isConflict());
+        }
+        postJson("/api/stays/999/reschedule", Map.of("newDate", "2026-12-29"))
+            .andExpect(status().isNotFound());
+        mvc.perform(get("/api/stays/999/history")).andExpect(status().isNotFound());
+    }
+
+    @Test void rescheduleCapacityIsPerTypeAndFailureIsAtomic() throws Exception {
+        postJson("/api/stays/1/reschedule", Map.of("newDate", "2026-12-26"))
+            .andExpect(status().isConflict());
+        assertEquals(0, jdbc.queryForObject("SELECT reschedule_count FROM stays WHERE id=1", Integer.class));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM reschedule_logs", Integer.class));
+        postJson("/api/stays/3/reschedule", Map.of("newDate", "2026-12-26"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.fee").value(150000));
+    }
+
+    @Test void concurrentCreatesCannotOverbookAnInitiallyEmptyDate() throws Exception {
+        var pool = Executors.newFixedThreadPool(8);
+        try {
+            List<Callable<Integer>> jobs = new ArrayList<>();
+            for (int i = 0; i < 8; i++) jobs.add(() -> postJson("/api/stays", booking("SMALL", "2027-01-05", 1))
+                .andReturn().getResponse().getStatus());
+            var results = pool.invokeAll(jobs);
+            List<Integer> statuses = new ArrayList<>();
+            for (var result : results) statuses.add(result.get());
+            assertEquals(4L, statuses.stream().filter(code -> code == 201).count(), statuses.toString());
+            assertEquals(4L, statuses.stream().filter(code -> code == 409).count(), statuses.toString());
+            assertEquals(4, jdbc.queryForObject("SELECT COUNT(*) FROM stays WHERE check_in_date='2027-01-05'", Integer.class));
+        } finally { pool.shutdownNow(); }
+    }
+
+    @Test void concurrentReschedulesCannotExceedTwoChanges() throws Exception {
+        var pool = Executors.newFixedThreadPool(3);
+        try {
+            List<Callable<Integer>> jobs = new ArrayList<>();
+            for (String date : List.of("2026-12-29", "2026-12-30", "2026-12-31")) {
+                jobs.add(() -> postJson("/api/stays/1/reschedule", Map.of("newDate", date))
+                    .andReturn().getResponse().getStatus());
+            }
+            List<Integer> statuses = new ArrayList<>();
+            for (var result : pool.invokeAll(jobs)) statuses.add(result.get());
+            assertEquals(2L, statuses.stream().filter(code -> code == 200).count(), statuses.toString());
+            assertEquals(1L, statuses.stream().filter(code -> code == 409).count(), statuses.toString());
+            assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM reschedule_logs WHERE stay_id=1", Integer.class));
+        } finally { pool.shutdownNow(); }
     }
 }

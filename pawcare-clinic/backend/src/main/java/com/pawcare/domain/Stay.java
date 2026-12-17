@@ -44,6 +44,11 @@ public class Stay {
     }
 
     public void cancel() { status = StayStatus.CANCELLED; }
+    public void reschedule(LocalDate newDate, int fee) {
+        checkInDate = newDate;
+        rescheduleCount++;
+        totalFee += fee;
+    }
     public Long getId() { return id; }
     public String getPetName() { return petName; }
     public String getOwnerName() { return ownerName; }
