@@ -58,4 +58,4 @@ Giao diện hỗ trợ tạo/lọc/huỷ đơn, đổi lịch có xem phí, lị
 - [Phiếu nộp và bằng chứng](submission.md), [kết quả HTTP thật](docs/evidence/api-results.json).
 - `sample-agent.diff` giữ nguyên để phản biện; không áp dụng diff này vào dự án.
 
-Chưa cấu hình GitHub remote. Trước khi nộp, điền họ tên/lớp và tạo repository `[Tên Lớp]_AIDD_Hackathon01` trên tài khoản cá nhân, rồi push nhánh đã kiểm chứng. Không đưa `.env`, build, cache hay node_modules vào Git.
+Người nộp: **Phạm Việt An**, lớp **HN-KS24-CNTT2**. Chưa cấu hình GitHub remote. Trước khi nộp, tạo repository `HN-KS24-CNTT2_AIDD_Hackathon01` trên tài khoản cá nhân, bổ sung URL vào phiếu nộp rồi push nhánh đã kiểm chứng. Không đưa `.env`, build, cache hay node_modules vào Git.
