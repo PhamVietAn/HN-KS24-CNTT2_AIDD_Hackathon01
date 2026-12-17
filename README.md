@@ -43,6 +43,8 @@ npm audit
 
 `StayApiTest` kiểm tra qua HTTP/MockMvc: validation, trạng thái, sức chứa, đồng thời, phí, lịch sử, ưu đãi và báo cáo. Cùng bộ test đã được chạy với MySQL thật; xem bằng chứng trong `submission.md`.
 
+Trên Windows, nếu đang chạy backend bằng `java -jar` với JAR trong `backend/build/libs`, hãy dừng tiến trình đó trước khi chạy `clean` hoặc tạo lại JAR. Windows giữ khoá tệp JAR trong lúc ứng dụng chạy.
+
 `scripts/verify-api.ps1` gửi yêu cầu HTTP thật và ghi cả đầu vào, trạng thái, JSON kết quả. Script **thay đổi dữ liệu** và yêu cầu đúng 9 seed mới; hãy chạy Backend trỏ vào một database kiểm chứng riêng được khởi tạo bằng bản sao `init.sql` đổi tên database. Không chạy trên database đang dùng. Script không reset database và không cần mật khẩu MySQL:
 
 ```powershell
@@ -58,4 +60,4 @@ Giao diện hỗ trợ tạo/lọc/huỷ đơn, đổi lịch có xem phí, lị
 - [Phiếu nộp và bằng chứng](submission.md), [kết quả HTTP thật](docs/evidence/api-results.json).
 - `sample-agent.diff` giữ nguyên để phản biện; không áp dụng diff này vào dự án.
 
-Người nộp: **Phạm Việt An**, lớp **HN-KS24-CNTT2**. Chưa cấu hình GitHub remote. Trước khi nộp, tạo repository `HN-KS24-CNTT2_AIDD_Hackathon01` trên tài khoản cá nhân, bổ sung URL vào phiếu nộp rồi push nhánh đã kiểm chứng. Không đưa `.env`, build, cache hay node_modules vào Git.
+Người nộp: **Phạm Việt An**, lớp **HN-KS24-CNTT2**. Nhánh nộp bài là `main` trên [GitHub](https://github.com/PhamVietAn/HN-KS24-CNTT2_AIDD_Hackathon01).

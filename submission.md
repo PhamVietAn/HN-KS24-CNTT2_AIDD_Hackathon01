@@ -3,11 +3,11 @@
 - **Mã đề:** 01
 - **Họ và tên:** Phạm Việt An
 - **Lớp:** HN-KS24-CNTT2
-- **Repository GitHub:** Chưa cấu hình remote, chưa push. Tên yêu cầu: `HN-KS24-CNTT2_AIDD_Hackathon01`.
+- **Repository GitHub:** [PhamVietAn/HN-KS24-CNTT2_AIDD_Hackathon01](https://github.com/PhamVietAn/HN-KS24-CNTT2_AIDD_Hackathon01)
 - **Hệ điều hành kiểm chứng:** Windows, PowerShell.
 - **Môi trường thực tế:** Eclipse Temurin JDK 17.0.21.1, Gradle Wrapper 8.10.2, MySQL Community Server 8.0.46, Node.js 24.22.1, npm 11.19.1, React 18, Vite 6.4.6.
 - **Ngày hệ thống nghiệp vụ:** `PAWCARE_TODAY=2026-12-20`.
-- **Nhánh làm bài:** `feature/hackathon`.
+- **Nhánh nộp bài:** `main`.
 
 ## 1. Quy trình AI-Driven và tài liệu
 
@@ -158,5 +158,3 @@ Lịch sử commit, thống kê thay đổi so với starter, kết quả git st
 Đã kiểm tra ignore và danh sách file tracked: không có `.env`, `backend/build/`, `backend/.gradle/`, `frontend/node_modules/`, `frontend/dist/` hoặc `.local/`. `.env.example` là tệp mẫu có sẵn được phép lưu. Không thay đổi sample-agent.diff.
 
 Không giả lập kết quả chưa chạy. Các log Gradle có thông báo deprecation của Gradle 8 và cảnh báo CDS của JVM; build/test vẫn thành công. Console trình duyệt không có lỗi/warning trong các luồng UI đã chạy. Ảnh bằng chứng chụp theo viewport; không dùng ảnh chụp toàn trang.
-
-**Phần bàn giao bên ngoài còn lại:** bổ sung URL repository GitHub `HN-KS24-CNTT2_AIDD_Hackathon01` và push tới đích được chỉ định. Họ tên và lớp đã được người nộp cung cấp; repository local đã sẵn sàng.
