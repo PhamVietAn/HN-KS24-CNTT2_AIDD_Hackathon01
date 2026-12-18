@@ -94,6 +94,7 @@ tbody tr:hover { background: #fcfdfb; }
 .status-badge.cancelled { background: #faf1e9; color: #b7957c; }
 .status-badge.completed { background: #eaf2eb; color: #7a9b7a; }
 .status-badge i { width: 4px; height: 4px; }
+.actions-column { width: 1%; padding-right: 24px; text-align: right; white-space: nowrap; }
 .row-actions { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .row-actions button {
   min-height: 28px;
@@ -191,6 +192,7 @@ footer span:last-child { margin-left: auto; }
 @media (max-width: 1150px) {
   .app-shell { padding: 0 18px; } .workspace-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 18px; }
   .stays-card > .section-heading, .filters, .stays-card > .inline-error { margin-left: 18px; margin-right: 18px; }
+  .actions-column { padding-right: 18px; }
   .filters { gap: 7px; } .filters > label:nth-child(2) { width: 135px; } .section-heading h2 { font-size: 16px; }
   .booking-card { padding: 22px 17px; } .price-estimate strong { font-size: 15px; }
 }
