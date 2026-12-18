@@ -95,6 +95,7 @@ tbody tr:hover { background: #fcfdfb; }
 .status-badge.completed { background: #eaf2eb; color: #7a9b7a; }
 .status-badge i { width: 4px; height: 4px; }
 .actions-column { width: 1%; padding-right: 24px; text-align: right; white-space: nowrap; }
+th.actions-column { text-align: center; }
 .row-actions { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .row-actions button {
   min-height: 28px;
