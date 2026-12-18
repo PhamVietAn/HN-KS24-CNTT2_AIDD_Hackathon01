@@ -114,6 +114,7 @@ th.actions-column { text-align: center; }
 .row-actions .action-complete:hover:not(:disabled) { border-color: var(--dark); background: var(--dark); }
 .row-actions .action-cancel { border-color: #ead5cb; background: #fdf5f1; color: #914b3a; }
 .row-actions .action-cancel:hover:not(:disabled) { background: #f7e4dc; }
+.row-actions button:disabled { border-color: #dfe3dd; background: #edf0eb; color: #92998d; opacity: 1; }
 .table-footnote { padding: 15px 24px; border-top: 1px solid var(--line); font-size: 10px; color: #a2ac92; margin: 0; }
 .empty-state { text-align: center; padding: 55px 20px; color: #93a082; }
 .empty-state strong, .empty-state span { display: block; }

@@ -9,11 +9,11 @@ export default function StayTable({ stays, loading, onAction }) {
       <td><strong className="date-text">{formatDate(stay.checkInDate)}</strong><span className="subline"><span className="kennel-tag">{stay.kennelType}</span> {stay.nights} đêm</span></td>
       <td><strong className="money-text">{money(stay.totalPrice)}</strong><span className="subline">Phí đổi: {money(stay.totalFee)} · {stay.rescheduleCount}/2 lần</span>{stay.status === "COMPLETED" && <span className="subline paid">Thực thu: {money(stay.finalAmount)}</span>}</td>
       <td><span className={`status-badge ${stay.status.toLowerCase()}`} title={stay.status}><i />{statusLabel[stay.status]}</span></td>
-      <td className="actions-column"><div className="row-actions"><button type="button" onClick={() => onAction("history", stay)} aria-label={`Lịch sử đơn ${stay.id}`}>Lịch sử</button>{stay.status === "BOOKED" && <>
-        <button type="button" onClick={() => onAction("reschedule", stay)} disabled={stay.rescheduleCount >= 2} title={stay.rescheduleCount >= 2 ? "Đã đạt giới hạn 2 lần đổi" : "Đổi ngày nhận chuồng"} aria-label={`Đổi lịch đơn ${stay.id}`}>Đổi lịch</button>
-        <button type="button" className="action-complete" onClick={() => onAction("complete", stay)} aria-label={`Hoàn tất đơn ${stay.id}`}>Hoàn tất</button>
-        <button type="button" className="action-cancel" onClick={() => onAction("cancel", stay)} aria-label={`Huỷ đơn ${stay.id}`}>Huỷ</button>
-      </>}</div></td>
+      <td className="actions-column"><div className="row-actions"><button type="button" onClick={() => onAction("history", stay)} aria-label={`Lịch sử đơn ${stay.id}`}>Lịch sử</button>
+        <button type="button" onClick={() => onAction("reschedule", stay)} disabled={stay.status !== "BOOKED" || stay.rescheduleCount >= 2} title={stay.status !== "BOOKED" ? "Đơn đã kết thúc" : stay.rescheduleCount >= 2 ? "Đã đạt giới hạn 2 lần đổi" : "Đổi ngày nhận chuồng"} aria-label={`Đổi lịch đơn ${stay.id}`}>Đổi lịch</button>
+        <button type="button" className="action-complete" disabled={stay.status !== "BOOKED"} onClick={() => onAction("complete", stay)} aria-label={`Hoàn tất đơn ${stay.id}`}>Hoàn tất</button>
+        <button type="button" className="action-cancel" disabled={stay.status !== "BOOKED"} onClick={() => onAction("cancel", stay)} aria-label={`Huỷ đơn ${stay.id}`}>Huỷ</button>
+      </div></td>
     </tr>)}</tbody>
   </table></div>;
 }

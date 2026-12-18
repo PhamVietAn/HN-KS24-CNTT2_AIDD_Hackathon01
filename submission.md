@@ -116,7 +116,7 @@ Bong #2 hoàn tất với PAW10: `600000 + 90000 - 60000 = 630000`. Báo cáo 29
 | Lọc tên ` milo ` | Một dòng Milo #1 |
 | Tạo `UI Mochi`, SMALL, 22/12/2026, 3 đêm | Đơn #13, BOOKED, tổng tiền 600.000 |
 | Đổi #13 sang 29/12 | Phí 90.000, số lần đổi 1, lịch sử ghi ngày cũ/mới, tải lại vẫn còn |
-| Hoàn tất #13 với PAW10 | Giảm 60.000, thanh toán 630.000, trạng thái COMPLETED; chỉ còn thao tác xem lịch sử |
+| Hoàn tất #13 với PAW10 | Giảm 60.000, thanh toán 630.000, trạng thái COMPLETED; chỉ lịch sử còn có thể thao tác |
 | Xem báo cáo 29/12 sau khi hoàn tất UI #13 | Hai đơn hoàn tất (#2 và #13); gốc 1.200.000, phí 180.000, giảm 120.000, thực thu 1.260.000 |
 | Tạo `UI Cancel` #14 và huỷ | Dòng vẫn còn, trạng thái CANCELLED; tải lại vẫn giữ |
 | Lọc CANCELLED | Kiki #4, API Mochi #11, UI Cancel #14 |
@@ -130,6 +130,8 @@ Sau kiểm chứng, Backend được chuyển về database ứng dụng `pawcar
 ### Bổ sung giao diện theo góp ý
 
 Bốn thao tác **Lịch sử**, **Đổi lịch**, **Hoàn tất** và **Huỷ** hiển thị thành nút trên cùng một dòng. Nút Hoàn tất dùng nền xanh, nút Huỷ dùng màu cảnh báo. Giảm đệm ngang để tăng diện tích bảng, thu gọn cột thao tác và căn cụm nút sát mép phải theo đệm của thẻ. Tiêu đề **Thao tác** căn giữa cột.
+
+Đơn `CANCELLED` hoặc `COMPLETED` vẫn hiển thị cả bốn nút. Ba nút Đổi lịch, Hoàn tất và Huỷ chuyển sang màu xám, có thuộc tính `disabled`; nút Lịch sử vẫn mở được hộp thoại. Kiểm tra Chromium trên Kiki #4 và Max #5 xác nhận đúng trạng thái này. Kết quả có trong mục `closedStays` của tệp bằng chứng giao diện. Đơn `BOOKED` đã đổi lịch hai lần tiếp tục bị vô hiệu hoá nút Đổi lịch theo giới hạn của đề.
 
 Kiểm tra Chromium sau commit giao diện `913e979` tại `http://localhost:5173/` cho kết quả dưới đây. Các lần kiểm này mở và đóng hộp thoại, dữ liệu ứng dụng vẫn có 9 đơn. Kết quả đo trực tiếp nằm trong [ui-actions-results.json](docs/evidence/ui-actions-results.json).
 

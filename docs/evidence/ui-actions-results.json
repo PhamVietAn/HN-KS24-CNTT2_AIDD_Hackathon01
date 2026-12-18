@@ -30,14 +30,14 @@
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 24,
           "paddingRightPixels": 24,
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 24,
           "paddingRightPixels": 24,
@@ -102,14 +102,14 @@
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 24,
           "paddingRightPixels": 24,
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 24,
           "paddingRightPixels": 24,
@@ -174,14 +174,14 @@
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 24,
           "paddingRightPixels": 24,
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 24,
           "paddingRightPixels": 24,
@@ -246,14 +246,14 @@
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 18,
           "paddingRightPixels": 18,
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 18,
           "paddingRightPixels": 18,
@@ -318,14 +318,14 @@
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 18,
           "paddingRightPixels": 18,
           "buttonTopSpreadPixels": 0
         },
         {
-          "buttonCount": 1,
+          "buttonCount": 4,
           "alignment": "right",
           "rightGapPixels": 18,
           "paddingRightPixels": 18,
@@ -382,6 +382,52 @@
       "title": "Huỷ đơn lưu trú",
       "opened": true,
       "closed": true
+    }
+  ],
+  "closedStays": [
+    {
+      "id": 4,
+      "buttonCount": 4,
+      "historyEnabled": true,
+      "disabled": [
+        {
+          "label": "Đổi lịch",
+          "disabled": true,
+          "background": "rgb(237, 240, 235)"
+        },
+        {
+          "label": "Hoàn tất",
+          "disabled": true,
+          "background": "rgb(237, 240, 235)"
+        },
+        {
+          "label": "Huỷ",
+          "disabled": true,
+          "background": "rgb(237, 240, 235)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "buttonCount": 4,
+      "historyEnabled": true,
+      "disabled": [
+        {
+          "label": "Đổi lịch",
+          "disabled": true,
+          "background": "rgb(237, 240, 235)"
+        },
+        {
+          "label": "Hoàn tất",
+          "disabled": true,
+          "background": "rgb(237, 240, 235)"
+        },
+        {
+          "label": "Huỷ",
+          "disabled": true,
+          "background": "rgb(237, 240, 235)"
+        }
+      ]
     }
   ],
   "browserErrors": [],
