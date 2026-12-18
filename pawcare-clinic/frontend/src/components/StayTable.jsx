@@ -11,8 +11,8 @@ export default function StayTable({ stays, loading, onAction }) {
       <td><span className={`status-badge ${stay.status.toLowerCase()}`} title={stay.status}><i />{statusLabel[stay.status]}</span></td>
       <td><div className="row-actions"><button type="button" onClick={() => onAction("history", stay)} aria-label={`Lịch sử đơn ${stay.id}`}>Lịch sử</button>{stay.status === "BOOKED" && <>
         <button type="button" onClick={() => onAction("reschedule", stay)} disabled={stay.rescheduleCount >= 2} title={stay.rescheduleCount >= 2 ? "Đã đạt giới hạn 2 lần đổi" : "Đổi ngày nhận chuồng"} aria-label={`Đổi lịch đơn ${stay.id}`}>Đổi lịch</button>
-        <button type="button" className="complete-link" onClick={() => onAction("complete", stay)} aria-label={`Hoàn tất đơn ${stay.id}`}>Hoàn tất</button>
-        <button type="button" className="cancel-link" onClick={() => onAction("cancel", stay)} aria-label={`Huỷ đơn ${stay.id}`}>Huỷ</button>
+        <button type="button" className="action-complete" onClick={() => onAction("complete", stay)} aria-label={`Hoàn tất đơn ${stay.id}`}>Hoàn tất</button>
+        <button type="button" className="action-cancel" onClick={() => onAction("cancel", stay)} aria-label={`Huỷ đơn ${stay.id}`}>Huỷ</button>
       </>}</div></td>
     </tr>)}</tbody>
   </table></div>;
