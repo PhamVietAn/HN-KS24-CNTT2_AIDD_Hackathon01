@@ -127,6 +127,22 @@ Bong #2 hoàn tất với PAW10: `600000 + 90000 - 60000 = 630000`. Báo cáo 29
 
 Sau kiểm chứng, Backend được chuyển về database ứng dụng `pawcare_db` với **đúng 9 seed gốc còn nguyên**. Dữ liệu ca kiểm chứng giữ riêng trong database verification, không trộn vào dữ liệu ứng dụng. Báo cáo 26/12 trên ứng dụng hiện tại: SMALL dùng 4/còn 0, LARGE dùng 0/còn 4, doanh thu 0.
 
+### Bổ sung giao diện theo góp ý
+
+Bốn thao tác **Lịch sử**, **Đổi lịch**, **Hoàn tất** và **Huỷ** hiển thị thành nút trên cùng một dòng. Nút Hoàn tất dùng nền xanh, nút Huỷ dùng màu cảnh báo. Giảm đệm ngang để tăng diện tích bảng, thu gọn cột thao tác và căn cụm nút sát mép phải theo đệm của thẻ. Tiêu đề **Thao tác** căn giữa cột.
+
+Kiểm tra Chromium sau commit giao diện `913e979` tại `http://localhost:5173/` cho kết quả dưới đây. Các lần kiểm này mở và đóng hộp thoại, dữ liệu ứng dụng vẫn có 9 đơn. Kết quả đo trực tiếp nằm trong [ui-actions-results.json](docs/evidence/ui-actions-results.json).
+
+| Chiều rộng viewport | Kết quả quan sát |
+|---|---|
+| 1920, 1440 và 1280 px | Cụm nút cùng một dòng, căn phải với đệm 24 px. Bảng hiển thị đủ chiều rộng, tiêu đề căn giữa. |
+| 1024 và 390 px | Cụm nút cùng một dòng, căn phải với đệm 18 px. Bảng cuộn ngang trong vùng riêng, toàn trang vừa viewport. |
+| Mở lần lượt bốn thao tác | Cả bốn nút mở đúng hộp thoại và đóng được. Console và JavaScript có 0 lỗi. |
+
+Chạy lại `npm run build` thành công với 33 modules. `gradlew.bat test` báo `BUILD SUCCESSFUL` và `test UP-TO-DATE`; kết quả bộ 24 ca đã lưu có 0 failures, 0 errors, 0 skipped.
+
+Ba commit giao diện lần lượt là `9ba5c27`, `3359477` và `913e979`. Kết quả Git trong mục 6 và các ảnh giao diện ban đầu ghi nhận mốc kiểm chứng trước ba commit này. Tệp bằng chứng bổ sung ở trên ghi nhận bố cục mới.
+
 ## 5. Phản biện mã agent – Vấn đề 4
 
 | STT | Vị trí/đoạn mã lỗi trong sample-agent.diff | Hậu quả thực tế | Cách sửa đúng |

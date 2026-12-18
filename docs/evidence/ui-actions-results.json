@@ -1,0 +1,389 @@
+{
+  "url": "http://localhost:5173/",
+  "viewports": [
+    {
+      "viewportWidth": 1920,
+      "rowCount": 9,
+      "headerAlignment": "center",
+      "tableScrollPixels": 0,
+      "pageScrollPixels": 0,
+      "rows": [
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        }
+      ]
+    },
+    {
+      "viewportWidth": 1440,
+      "rowCount": 9,
+      "headerAlignment": "center",
+      "tableScrollPixels": 0,
+      "pageScrollPixels": 0,
+      "rows": [
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        }
+      ]
+    },
+    {
+      "viewportWidth": 1280,
+      "rowCount": 9,
+      "headerAlignment": "center",
+      "tableScrollPixels": 0,
+      "pageScrollPixels": 0,
+      "rows": [
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 24,
+          "paddingRightPixels": 24,
+          "buttonTopSpreadPixels": 0
+        }
+      ]
+    },
+    {
+      "viewportWidth": 1024,
+      "rowCount": 9,
+      "headerAlignment": "center",
+      "tableScrollPixels": 72,
+      "pageScrollPixels": 0,
+      "rows": [
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        }
+      ]
+    },
+    {
+      "viewportWidth": 390,
+      "rowCount": 9,
+      "headerAlignment": "center",
+      "tableScrollPixels": 404,
+      "pageScrollPixels": 0,
+      "rows": [
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 1,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        },
+        {
+          "buttonCount": 4,
+          "alignment": "right",
+          "rightGapPixels": 18,
+          "paddingRightPixels": 18,
+          "buttonTopSpreadPixels": 0
+        }
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "title": "Lịch sử đổi lịch",
+      "opened": true,
+      "closed": true
+    },
+    {
+      "title": "Đổi ngày nhận chuồng",
+      "opened": true,
+      "closed": true
+    },
+    {
+      "title": "Hoàn tất & thanh toán",
+      "opened": true,
+      "closed": true
+    },
+    {
+      "title": "Huỷ đơn lưu trú",
+      "opened": true,
+      "closed": true
+    }
+  ],
+  "browserErrors": [],
+  "passed": true
+}
